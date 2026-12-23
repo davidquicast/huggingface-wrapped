@@ -290,7 +290,9 @@ img { -webkit-user-drag: none; user-select: none; }
   touch-action: pan-y;
 }
 .stage a, .stage button { -webkit-tap-highlight-color: transparent; }
-html.story-on, html.story-on body { overscroll-behavior: none; overflow-x: clip; }
+/* No pull-to-refresh or rubber band. Only on the root: on <body>, which is a scroll box of its own,
+   it would swallow the finger and the last slide could not be scrolled down to its buttons. */
+html.story-on { overscroll-behavior: none; }
 
 .stage-tool {
   display: grid;
