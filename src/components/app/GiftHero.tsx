@@ -4,7 +4,7 @@
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
-import { Building2, Check, User } from "lucide-react";
+import { Building2, Check, TriangleAlert, User } from "lucide-react";
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { PALETTES } from "@/design/tokens";
 import type { MeInfo, SessionUser } from "@/lib/client-api";
@@ -247,8 +247,9 @@ export function GiftHero({
 
         {/* Content */}
         <div className="js-content relative flex w-full flex-col justify-center px-[clamp(20px,4.4vw,80px)] pb-[clamp(110px,15%,150px)] pt-[clamp(24px,4vw,56px)] lg:w-[64%]">
-          <p className="js-rise w-fit rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-bold text-white">
-            Unofficial project, not made by Hugging Face
+          <p role="note" className="js-rise flex w-fit max-w-[600px] items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-[14.5px] font-semibold leading-snug text-white">
+            <TriangleAlert size={22} strokeWidth={2.4} className="shrink-0 text-hug" aria-hidden />
+            This is a personal project for the community. It is not affiliated with, sponsored or endorsed by Hugging Face.
           </p>
           <h1 className="js-headline display mt-5 text-[clamp(40px,5vw,86px)]">
             <span className="lg:whitespace-nowrap">Your year on the Hub,</span>{" "}
