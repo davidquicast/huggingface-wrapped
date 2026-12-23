@@ -71,7 +71,7 @@ export function IntroSlide({ report, palette, active }: SlideProps) {
 
         <div className="relative mt-[calc(var(--u)*6)] flex-1">
           <p className="t-label" style={{ color: "var(--soft)" }}>
-            Hugging Face Wrapped {a.isInterim ? "· so far" : ""}
+            Unofficial Hugging Face Wrapped {a.isInterim ? "· so far" : ""}
           </p>
           <div className="display mt-[calc(var(--u)*1)] flex overflow-hidden leading-[0.82]" style={{ fontSize: u(37) }} aria-label="2026">
             {"2026".split("").map((d, i) => (

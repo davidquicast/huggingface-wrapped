@@ -11,11 +11,11 @@ function publicOrigin(): URL {
 export const generateMetadata = (): Metadata => ({
   metadataBase: publicOrigin(),
   title: "Hugging Face Wrapped 2026 (unofficial)",
-  description: "Your year on Hugging Face, unwrapped: what you built, what you loved and who you became on the Hub in 2026. Unofficial community project.",
+  description: "Your year on Hugging Face, unwrapped: what you built, what you loved and who you became on the Hub in 2026. Unofficial personal project, not affiliated with Hugging Face.",
   icons: { icon: "/images/huggies/hf-logo.png" },
   openGraph: {
     title: "Hugging Face Wrapped 2026 (unofficial)",
-    description: "Your year on Hugging Face, unwrapped. Unofficial community project.",
+    description: "Your year on Hugging Face, unwrapped. Unofficial personal project, not affiliated with Hugging Face.",
     images: ["/images/og.png"],
   },
   twitter: { card: "summary_large_image", images: ["/images/og.png"] },

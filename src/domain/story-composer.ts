@@ -261,8 +261,8 @@ export function buildDeterministicNarrative(
     playfulNote,
     closingMotto,
     shareCaption: isOrg
-      ? `Our Hugging Face Wrapped 2026 is here. We're ${persona.name}. #HFWrapped2026`
-      : `My Hugging Face Wrapped 2026 is here. I'm ${persona.name}. #HFWrapped2026`,
+      ? `Our unofficial Hugging Face Wrapped 2026 is here. We're ${persona.name}. #HFWrapped2026`
+      : `My unofficial Hugging Face Wrapped 2026 is here. I'm ${persona.name}. #HFWrapped2026`,
     superpowers,
     source: "deterministic_fallback",
   };

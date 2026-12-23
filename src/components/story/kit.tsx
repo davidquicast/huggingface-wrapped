@@ -488,7 +488,7 @@ export function ReceiptSheet({
         <div className="px-[calc(var(--u)*6)] pb-[calc(var(--u)*7)] pt-[calc(var(--u)*7)]">
           <div className="flex items-start justify-between">
             <div>
-              <p className="t-label opacity-60">Hugging Face · Wrapped 2026</p>
+              <p className="t-label opacity-60">Unofficial · Wrapped 2026</p>
               <p className="display mt-[calc(var(--u)*1.6)] leading-none" style={{ fontSize: u(8) }}>
                 {title}
               </p>
