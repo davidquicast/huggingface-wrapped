@@ -1,31 +1,28 @@
 /**
- * README.md of the app's own dataset, uploaded by scripts/setup-dataset.ts. The dataset is the app's single database. It is public:
- * anyone can read it, only the app's server writes to it.
+ * README.md of the app's own dataset, uploaded by scripts/setup-dataset.ts. The dataset is the app's single database. Only the app's
+ * server reads it (server token) and serves cards/data through its API.
  */
 export const DATASET_CARD_V2 = `---
 pretty_name: "Hugging Face Wrapped 2026: app database"
 tags:
   - hf-wrapped
 configs:
-  - config_name: default
-    data_files:
-      - split: users
-        path: users/**
-      - split: organizations
-        path: organizations/**
-  - config_name: records
-    data_files:
-      - split: users
-        path: records/users.jsonl
-      - split: organizations
-        path: records/organizations.jsonl
+  - config_name: users
+    default: true
+    data_files: users/**
+  - config_name: organizations
+    data_files: organizations/**
+  - config_name: user_records
+    data_files: records/users.jsonl
+  - config_name: organization_records
+    data_files: records/organizations.jsonl
 ---
 
 # Hugging Face Wrapped 2026: app database
 
 Where the HF Wrapped 2026 app keeps the share cards and the public numbers
-behind them. The app builds the community wall and the Hub Twin from it. Anyone
-can read this dataset, and only the app writes to it.
+behind them. The app builds the community wall and the Hub Twin from it. Only
+the app reads this dataset and writes to it.
 
 Who is in it: everyone who generated a Wrapped (publishing to the wall is part
 of the app's Terms, shown before unwrapping). What is in it: values derived from **public** Hub data the
