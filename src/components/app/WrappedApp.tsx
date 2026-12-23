@@ -65,6 +65,8 @@ export function WrappedApp({
   const [replayToken, setReplayToken] = useState(0);
   /** The loading checklist has played to the end (the story waits for it). */
   const [loadShown, setLoadShown] = useState(false);
+  /** The story opens on its last slide: the person comes back to it from the wall. */
+  const [atFinale, setAtFinale] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   /** The card to bring to the front when the wall is opened from a finale. */
   const [wallFocus, setWallFocus] = useState<{ username: string; kind: "user" | "organization" } | null>(null);
@@ -127,6 +129,7 @@ export function WrappedApp({
     setRetryAt(null);
     setReport(null);
     setLoadShown(false);
+    setAtFinale(false);
     setLoadError(null);
     setView("story");
     window.scrollTo({ top: 0 });
@@ -226,7 +229,23 @@ export function WrappedApp({
             onPrivacy={() => setPrivacyOpen(true)}
           />
         )}
-        {view === "gallery" && user && <GalleryScreen focus={wallFocus} />}
+        {view === "gallery" && user && (
+          <GalleryScreen
+            focus={wallFocus}
+            back={
+              report && loadShown
+                ? {
+                    label: request?.mode === "individual" ? "Back to your Wrapped" : `Back to @${report.profile.handle}'s Wrapped`,
+                    go: () => {
+                      setAtFinale(true);
+                      setView("story");
+                      window.scrollTo({ top: 0 });
+                    },
+                  }
+                : undefined
+            }
+          />
+        )}
         {view === "story" && (
           // Phones: everything starts right under the bar, over the slide's own colour (no bands).
           <div
@@ -239,6 +258,7 @@ export function WrappedApp({
                 autoplay={autoplay}
                 soundOn={soundOn}
                 replayToken={replayToken}
+                startAtEnd={atFinale}
                 onOpenWall={() => {
                   setWallFocus({ username: report.profile.handle, kind: report.subjectType === "organization" ? "organization" : "user" });
                   setAutoplay(false);

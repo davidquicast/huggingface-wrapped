@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- images are proxied PNGs from the dataset */
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Search } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HUGGIES } from "@/domain/huggy-catalog";
 import { PALETTES } from "@/design/tokens";
@@ -30,9 +30,12 @@ const keyOf = (i: { kind: string; username: string }) => `${i.kind}:${i.username
 /** The whole wall, loaded a page at a time; filter and search run on the server. */
 export function GalleryScreen({
   focus = null,
+  back,
 }: {
   /** A card to put first and mark (opened from a story's finale). */
   focus?: { username: string; kind: "user" | "organization" } | null;
+  /** The way back to the Wrapped that is still open. */
+  back?: { label: string; go: () => void };
 }) {
   const isFocus = (i: GalleryItem) => !!focus && keyOf(i) === keyOf(focus);
   const [filter, setFilter] = useState<Filter>("all");
@@ -132,6 +135,11 @@ export function GalleryScreen({
     <div ref={ref} className="relative isolate min-h-[calc(100dvh-var(--topbar-h))]">
       <Aura palette={PALETTES.lilac} className="-z-10 fixed" />
       <div className="mx-auto max-w-[1440px] px-[var(--gutter)] py-10">
+        {back && (
+          <button type="button" className="ghost sticky top-[calc(var(--topbar-h)+8px)] z-30 mb-6 max-w-full !bg-[#1c1436]" onClick={back.go}>
+            <ArrowLeft size={16} strokeWidth={2.5} className="shrink-0" /> <span className="truncate">{back.label}</span>
+          </button>
+        )}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="label mb-3 text-white/55">The community wall</p>

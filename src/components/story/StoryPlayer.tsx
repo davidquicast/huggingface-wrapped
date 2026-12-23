@@ -131,12 +131,15 @@ export function StoryPlayer({
   autoplay,
   soundOn,
   replayToken,
+  startAtEnd = false,
   onOpenWall,
 }: {
   report: WrappedReport;
   autoplay: boolean;
   soundOn: boolean;
   replayToken: number;
+  /** Opens on the last slide (back from the wall). A replay still starts from the first. */
+  startAtEnd?: boolean;
   onIndexChange?: (index: number, count: number) => void;
   /** Opens the community wall (finale). */
   onOpenWall?: () => void;
@@ -153,7 +156,7 @@ export function StoryPlayer({
   const hasTwin = composed.some((c) => c.kind === "twin");
   // Test-only previews ask for the previewed person's twin.
   const twin = useTwin(hasTwin, `${report.profile.handle}:${replayToken}`, report.preview ? report.profile.handle : undefined);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => (startAtEnd ? composed.length - 1 : 0));
   // No twin → the chapter disappears, unless you are already on it or past it
   // (then it stays and shows its graceful variant, so nothing jumps under you).
   const twinAt = composed.findIndex((c) => c.kind === "twin");
@@ -210,7 +213,10 @@ export function StoryPlayer({
     [chapters.length, index, soundOn],
   );
 
+  const played = useRef(replayToken);
   useEffect(() => {
+    if (played.current === replayToken) return;
+    played.current = replayToken;
     setIndex(0);
     setInterlude(false);
   }, [replayToken]);
