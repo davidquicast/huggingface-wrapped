@@ -28,8 +28,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ url, nonce }, { headers: NO_STORE });
   }
 
+  const silent = new URL(req.url).searchParams.get("silent") === "1";
   const { verifier, challenge } = generatePkcePair();
   const { state, nonce } = newLoginState({ verifier, redirectUri });
-  const url = buildAuthorizeUrl({ clientId: oauth.clientId, redirectUri, scopes: oauth.scopes, state, codeChallenge: challenge });
+  const url = buildAuthorizeUrl({ clientId: oauth.clientId, redirectUri, scopes: oauth.scopes, state, codeChallenge: challenge, silent });
   return NextResponse.json({ url, nonce }, { headers: NO_STORE });
 }

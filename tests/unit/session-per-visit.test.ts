@@ -6,6 +6,7 @@ vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => (sent.cookie ? { value: sent.cookie } : undefined) }),
 }));
 
+import { buildAuthorizeUrl } from "@/infrastructure/auth/oauth";
 import { createSessionSeal, destroyServerSession, readServerSession } from "@/infrastructure/auth/session";
 
 const store = () => {
@@ -34,6 +35,26 @@ describe("a session belongs to one visit", () => {
     window.localStorage.setItem("hfw26_session", "seal-of-ana");
     expect((await import("@/lib/session-token")).takeSessionToken()).toBeNull();
     expect(window.localStorage.getItem("hfw26_session")).toBeNull();
+  });
+
+  it("remembers only that somebody signed in, once, and forgets it at sign-out", async () => {
+    const visit = await import("@/lib/session-token");
+    expect(visit.takeReturning()).toBe(false); // a new visitor sees the button
+    window.sessionStorage.setItem("hfw26_session", "seal-of-ana");
+    visit.takeSessionToken();
+    expect(window.localStorage.getItem("hfw26_returning")).toBe("1"); // no name, no session
+    expect(visit.takeReturning()).toBe(true);
+    expect(visit.takeReturning()).toBe(false); // a silent sign-in that fails is not tried again
+    window.sessionStorage.setItem("hfw26_session", "seal-of-ana");
+    visit.takeSessionToken();
+    visit.clearSessionToken();
+    expect(visit.takeReturning()).toBe(false);
+  });
+
+  it("asks without a screen only when told to", () => {
+    const ask = (silent?: boolean) => new URL(buildAuthorizeUrl({ clientId: "c", redirectUri: "r", scopes: "openid", state: "s", codeChallenge: "x", silent })).searchParams.get("prompt");
+    expect(ask(true)).toBe("none");
+    expect(ask()).toBeNull();
   });
 
   it("ignores cookies on the server and stops a signed-out session", async () => {
