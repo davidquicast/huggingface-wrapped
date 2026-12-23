@@ -247,8 +247,8 @@ export function GiftHero({
 
         {/* Content */}
         <div className="js-content relative flex w-full flex-col justify-center px-[clamp(20px,4.4vw,80px)] pb-[clamp(110px,15%,150px)] pt-[clamp(24px,4vw,56px)] lg:w-[64%]">
-          <p role="note" className="js-rise flex w-fit max-w-[600px] items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-[14.5px] font-semibold leading-snug text-white">
-            <TriangleAlert size={22} strokeWidth={2.4} className="shrink-0 text-hug" aria-hidden />
+          <p role="note" className="js-rise flex w-fit items-center gap-2 rounded-xl bg-ink px-2.5 py-1.5 text-[11.5px] font-semibold leading-[1.35] text-white sm:px-3 sm:text-[12.5px]">
+            <TriangleAlert size={15} strokeWidth={2.6} className="shrink-0 text-hug" aria-hidden />
             This is a personal project for the community. It is not affiliated with, sponsored or endorsed by Hugging Face.
           </p>
           <h1 className="js-headline display mt-5 text-[clamp(40px,5vw,86px)]">
