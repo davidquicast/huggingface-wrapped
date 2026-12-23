@@ -1,16 +1,12 @@
 import crypto from "node:crypto";
-import { cookies, headers } from "next/headers";
-import { NextResponse } from "next/server";
+import { headers } from "next/headers";
 import { AuthSession } from "@/domain/types";
 import { singleton } from "@/infrastructure/runtime/singleton";
 
-export const SESSION_COOKIE_NAME = "hfw26_session";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 
-// Signed-out sessions (sid -> expiry). The seal is a bearer value the app may
-// also hold in memory (x-wrapped-session header), so clearing the cookie is not
-// enough: a copy must stop working too. In memory: a restart forgets it, which
-// is bounded by the 12 h session lifetime.
+// Signed-out sessions (sid -> expiry): a copy of the seal must stop working too.
+// In memory: a restart forgets it, which is bounded by the 12 h session lifetime.
 const revokedSessions = () => singleton("revoked-sessions", () => new Map<string, number>());
 function revoke(sid: string, expiresAt: number) {
   const now = Date.now();
@@ -93,7 +89,7 @@ export function createSessionSeal(params: {
   const payload: SealedSessionPayload = {
     sid,
     username: params.username,
-    // Bounded, so the seal always fits in a cookie and a header.
+    // Bounded, so the seal always fits in a header.
     displayName: params.displayName.slice(0, 120),
     avatarUrl: params.avatarUrl && params.avatarUrl.length <= 1000 ? params.avatarUrl : undefined,
     authMethod: params.authMethod,
@@ -125,10 +121,8 @@ function openSession(seal: string | null | undefined): SealedSessionPayload | nu
 }
 
 export async function readServerSession(): Promise<{ session: AuthSession } | null> {
-  const headerStore = await headers();
-  const cookieStore = await cookies();
-  // An expired header must not hide a valid cookie.
-  const s = openSession(headerStore.get("x-wrapped-session")) ?? openSession(cookieStore.get(SESSION_COOKIE_NAME)?.value);
+  // Only the header: a cookie would outlive the visit (see session-token.ts).
+  const s = openSession((await headers()).get("x-wrapped-session"));
   if (!s) return null;
   return {
     session: {
@@ -143,44 +137,7 @@ export async function readServerSession(): Promise<{ session: AuthSession } | nu
 }
 
 export async function destroyServerSession(): Promise<void> {
-  const headerStore = await headers();
-  const cookieStore = await cookies();
-  for (const seal of [headerStore.get("x-wrapped-session"), cookieStore.get(SESSION_COOKIE_NAME)?.value]) {
-    if (!seal) continue;
-    const decoded = unsealPayload<SealedSessionPayload>(seal);
-    if (decoded?.sid) {
-      revoke(decoded.sid, decoded.expiresAt);
-    }
-  }
-}
-
-export function attachSessionCookie(
-  res: NextResponse,
-  sealedToken: string,
-  isHttps: boolean,
-): void {
-  res.cookies.set(SESSION_COOKIE_NAME, sealedToken, {
-    httpOnly: true,
-    secure: isHttps,
-    // Inside HF Space HTTPS iframes, SameSite=None is required for session cookies
-    sameSite: isHttps ? "none" : "lax",
-    path: "/",
-    maxAge: Math.floor(SESSION_TTL_MS / 1000),
-  });
-}
-
-export function clearSessionCookie(res: NextResponse, isHttps: boolean): void {
-  res.cookies.set(SESSION_COOKIE_NAME, "", {
-    httpOnly: true,
-    secure: isHttps,
-    sameSite: isHttps ? "none" : "lax",
-    path: "/",
-    maxAge: 0,
-  });
-}
-
-export function isRequestHttps(req: Request): boolean {
-  const proto = req.headers.get("x-forwarded-proto");
-  if (proto) return proto.split(",")[0]?.trim() === "https";
-  return req.url.startsWith("https://");
+  const seal = (await headers()).get("x-wrapped-session");
+  const decoded = seal ? unsealPayload<SealedSessionPayload>(seal) : null;
+  if (decoded?.sid) revoke(decoded.sid, decoded.expiresAt);
 }

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getOAuthConfig } from "@/infrastructure/auth/oauth";
 import { readServerSession } from "@/infrastructure/auth/session";
 
+const NO_STORE = { headers: { "Cache-Control": "private, no-store" } };
+
 export async function GET() {
   const oauth = getOAuthConfig();
   const localDevSignInEnabled =
@@ -15,7 +17,7 @@ export async function GET() {
       authenticated: false,
       oauthConfigured,
       user: null,
-    });
+    }, NO_STORE);
   }
 
   return NextResponse.json({
@@ -27,5 +29,5 @@ export async function GET() {
       avatarUrl: serverSession.session.avatarUrl,
       authMethod: serverSession.session.authMethod,
     },
-  });
+  }, NO_STORE);
 }

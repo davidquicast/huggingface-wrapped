@@ -1,5 +1,5 @@
 import type { ShareCardFormat, WrappedReport } from "@/domain/types";
-import { apiFetch, setSessionToken } from "./session-token";
+import { apiFetch, clearSessionToken } from "./session-token";
 
 export interface SessionUser {
   username: string;
@@ -128,7 +128,7 @@ export const api = {
 
   logout: async () => {
     await apiFetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
-    setSessionToken(null);
+    clearSessionToken();
   },
 
   session: () =>
