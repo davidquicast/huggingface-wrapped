@@ -4,7 +4,7 @@
  *
  * The app never creates the repo itself: it only writes files into an existing
  * dataset (the first generation creates users/, organizations/, records/ and
- * history/ on its own). This script creates the empty public repo and uploads
+ * history/ on its own). This script creates the empty repo (not public) and uploads
  * its README (schema doc from src/domain/dataset-card.ts). Nothing else.
  *
  *   pnpm exec tsx scripts/setup-dataset.ts                 # dry run, changes nothing
@@ -48,7 +48,7 @@ async function main() {
   const info = exists ? ((await res.json()) as { private?: boolean }) : null;
 
   console.log(`Dataset  ${datasetId}`);
-  console.log(info ? `State    exists (${info.private ? "private" : "PUBLIC"}): only the README will be refreshed` : "State    missing: will be created PUBLIC");
+  console.log(info ? `State    exists (${info.private ? "private" : "PUBLIC"}): only the README will be refreshed` : "State    missing: will be created PRIVATE");
   if (squash) console.log("Squash   the whole git history into one commit (not reversible)");
   if (!confirm) {
     console.log("Dry run, nothing changed. Re-run with --confirm.");
@@ -56,8 +56,8 @@ async function main() {
   }
 
   if (!exists) {
-    await createRepo({ repo: { type: "dataset", name: datasetId }, accessToken: token, private: false });
-    console.log("Created (public).");
+    await createRepo({ repo: { type: "dataset", name: datasetId }, accessToken: token, private: true });
+    console.log("Created (private).");
   }
   await uploadFile({
     repo: { type: "dataset", name: datasetId },

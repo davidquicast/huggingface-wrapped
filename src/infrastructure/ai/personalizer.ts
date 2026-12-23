@@ -100,12 +100,23 @@ export async function verifyInferenceBilling(
 
     const data = (await res.json()) as {
       orgs?: Array<{ name?: string; canPay?: boolean; roleInOrg?: string }>;
+      auth?: { accessToken?: { fineGrained?: { scoped?: Array<{ entity?: { name?: string }; permissions?: string[] }> } } };
     };
 
     const org = billToOrg();
-    const orgEntry = data.orgs?.find((o) => o.name === org && o.canPay === true);
-    if (!orgEntry) {
-      const reason = `HF_TOKEN2 is not authorized to bill ${org || "(HF_INFERENCE_BILL_TO unset)"} (canPay !== true)`;
+    const canPay = data.orgs?.find((o) => o.name === org)?.canPay;
+    // A fine-grained token says what it may do, and may leave `canPay` out. Billing stays
+    // safe: the router answers 403 when a token cannot bill the organization we name.
+    const scoped = data.auth?.accessToken?.fineGrained?.scoped;
+    const allowed = scoped
+      ? canPay !== false && scoped.some((s) => s.entity?.name === org && s.permissions?.includes("inference.serverless.write"))
+      : canPay === true;
+    if (!org || !allowed) {
+      const reason = !org
+        ? "HF_INFERENCE_BILL_TO is not set"
+        : canPay === false
+          ? "the organization in HF_INFERENCE_BILL_TO cannot pay for inference with HF_TOKEN2"
+          : "HF_TOKEN2 has no permission to call Inference Providers on behalf of the organization in HF_INFERENCE_BILL_TO";
       billingCache = { verified: false, checkedAt: now, tokenHash: tag, reason };
       return { ok: false, reason };
     }
@@ -332,6 +343,7 @@ export async function generatePersonalizedNarrative(params: {
   const billingCheck = await verifyInferenceBilling(token2);
 
   if (!billingCheck.ok || !token2) {
+    if (token2) console.warn(`[ai] Built-in copy used: ${billingCheck.reason}`);
     return buildDeterministicNarrative(params.profile, params.analytics);
   }
 
