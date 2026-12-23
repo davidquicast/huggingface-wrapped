@@ -1,6 +1,8 @@
 # Hugging Face Wrapped 2026 (unofficial)
 
-> **Unofficial community project, not affiliated with or endorsed by Hugging Face.**
+> **This is a personal project for the community. It is not affiliated with, sponsored or endorsed by Hugging Face.**
+>
+> The Hugging Face name, logo and Huggy belong to Hugging Face.
 
 ![Hugging Face Wrapped 2026: your year on the Hub, unwrapped](public/images/og.png)
 
@@ -76,4 +78,4 @@ Only committed files are uploaded, and `deploy/space/README.md` becomes the Spac
 
 ## Licence
 
-Code under [Apache 2.0](LICENSE). The Hugging Face brand, the Huggy character, the fonts and GSAP have their own terms, listed in [NOTICE](NOTICE). This is an independent community project, not affiliated with or endorsed by Hugging Face.
+Code under [Apache 2.0](LICENSE). The Hugging Face brand, the Huggy character, the fonts and GSAP have their own terms, listed in [NOTICE](NOTICE).

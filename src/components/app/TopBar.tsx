@@ -143,14 +143,14 @@ export function TopBar({
         type="button"
         onClick={onHome}
         className="group flex shrink-0 items-center gap-2.5 rounded-full"
-        aria-label="Wrapped 2026, community project, home"
+        aria-label="Wrapped 2026, unofficial, home"
       >
         <span className="transition-transform duration-500 group-hover:rotate-[-12deg] group-hover:scale-110">
           <HfLogo size={30} />
         </span>
         <span className="serif text-[21px] leading-none">Wrapped</span>
         <span className="label rounded-md bg-hug px-1.5 py-[3px] text-[10px] text-ink max-[400px]:hidden">2026</span>
-        <span className="text-[13px] font-semibold opacity-70 max-sm:hidden">Community project</span>
+        <span className="text-[13px] font-semibold opacity-80 max-sm:hidden">Unofficial</span>
       </button>
 
       <nav className="flex shrink-0 items-center gap-1 min-[380px]:gap-1.5 sm:gap-2" aria-label="Controls">

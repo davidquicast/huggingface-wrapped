@@ -265,7 +265,7 @@ function CardBack() {
       className="absolute inset-0 flex flex-col items-center justify-between rounded-[calc(var(--u)*4)] p-[calc(var(--u)*4)] [backface-visibility:hidden]"
       style={{ background: HUG, color: INK, boxShadow: `inset 0 0 0 calc(var(--u) * 1.4) ${HUG}, inset 0 0 0 calc(var(--u) * 1.8) ${INK}, 0 22px 40px -22px rgba(0,0,0,.75)` }}
     >
-      <span className="font-bold leading-none" style={{ fontSize: U(3.4) }}>Hugging Face</span>
+      <span className="font-bold leading-none" style={{ fontSize: U(3.4) }}>Unofficial</span>
       {/* eslint-disable-next-line @next/next/no-img-element -- static brand mark */}
       <img src="/images/huggies/hf-logo.png" alt="" className="w-[46%] select-none" draggable={false} />
       <span className="font-bold leading-none" style={{ fontSize: U(3.4) }}>Wrapped 2026</span>

@@ -185,7 +185,7 @@ export async function slideToPng({ slide, handle, background, ink }: { slide: HT
   top.innerHTML =
     line(
       "top:46px;font-size:30px;font-weight:700",
-      `<span style="display:flex;align-items:center;gap:12px"><img src="${logo}" style="width:42px;height:42px" />Hugging Face <i style="font:italic 400 37px 'Instrument Serif'">Wrapped 2026</i></span>${name.outerHTML}`,
+      `<span style="display:flex;align-items:center;gap:12px"><img src="${logo}" style="width:42px;height:42px" />Hugging Face <i style="font:italic 400 37px 'Instrument Serif'">Wrapped 2026</i> (unofficial)</span>${name.outerHTML}`,
     ) + line("bottom:34px;font-size:28px;font-weight:700", `<span>Get yours <span style="font-weight:600;opacity:.8">→ ${WRAPPED_SHORT_URL}</span></span><span style="opacity:.8">#HFWrapped2026</span>`);
   root.append(backdrop, stage, top);
 
