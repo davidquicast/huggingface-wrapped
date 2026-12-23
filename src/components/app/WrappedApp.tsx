@@ -8,7 +8,7 @@ import type { WrappedReport } from "@/domain/types";
 import { api, startSignIn, type GalleryItem, type MeInfo, type SessionUser } from "@/lib/client-api";
 import { getSoundscape } from "@/lib/audio/soundscape";
 import { HUGGIES } from "@/domain/huggy-catalog";
-import { getSessionToken, setSessionToken } from "@/lib/session-token";
+import { clearSessionToken, takeSessionToken } from "@/lib/session-token";
 import { PALETTES } from "@/design/tokens";
 import "@/lib/perf/motion-setup";
 import { Aura } from "@/components/ui/Aura";
@@ -29,25 +29,29 @@ type Request =
 
 
 export function WrappedApp({
-  initialUser,
   initialAuthError,
   previewEnabled = false,
 }: {
-  initialUser: SessionUser | null;
   initialAuthError: string | null;
   previewEnabled?: boolean;
 }) {
-  const [user, setUser] = useState<SessionUser | null>(initialUser);
+  const [user, setUser] = useState<SessionUser | null>(null);
   const [authError, setAuthError] = useState<string | null>(initialAuthError);
 
-  // Inside the Hugging Face page the session lives in storage (see session-token.ts).
+  // A sign-in that just finished (see session-token.ts). Any other visit starts signed out.
   useEffect(() => {
-    if (initialUser || !getSessionToken()) return;
+    if (!takeSessionToken()) return;
     api
       .session()
-      .then((s) => (s.authenticated && s.user ? setUser(s.user) : setSessionToken(null)))
+      .then((s) => (s.authenticated && s.user ? setUser(s.user) : clearSessionToken()))
       .catch(() => undefined);
-  }, [initialUser]);
+  }, []);
+  // The browser's Back button can bring a frozen page back, session included: start that visit again.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => e.persisted && window.location.reload();
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
   const [me, setMe] = useState<MeInfo | null>(null);
   const [view, setView] = useState<AppView>("home");
   const [request, setRequest] = useState<Request | null>(null);

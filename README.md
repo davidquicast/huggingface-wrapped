@@ -17,7 +17,7 @@ Every number and every date comes from the Hub, and only activity from 2026 coun
 Browser ──> Next.js server (Docker Space) ──> Hub API            public activity of the year
                     │                    ├──> Inference Providers  the short notes
                     │                    └──> the app's dataset    share cards of the wall, twins
-                    └── session in an encrypted cookie or header, tokens stay on the server
+                    └── encrypted session, kept only while the page is open, tokens stay on the server
 ```
 
 Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP, resvg and the Web Audio API. Everything runs on Hugging Face: a Docker Space, a dataset of its own to keep the share cards, and Inference Providers.

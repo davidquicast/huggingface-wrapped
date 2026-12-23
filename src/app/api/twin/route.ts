@@ -38,7 +38,7 @@ export async function GET(req: Request) {
   try {
     const payload = await findHubTwin({ handle, persist: handle === s?.session.username });
     return NextResponse.json(payload, {
-      headers: { "Cache-Control": payload.available ? "private, max-age=300" : "private, no-store" },
+      headers: { "Cache-Control": "private, no-store" },
     });
   } catch (err) {
     const busy = busyResponse(err);
