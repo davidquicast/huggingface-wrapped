@@ -76,7 +76,7 @@ describe("Share card layout", () => {
         });
         expect(texts.length).toBeGreaterThan(6);
         for (const t of texts) {
-          if (t.t !== "PRO") expect(t.size, t.t).toBeGreaterThanOrEqual(w * 0.024);
+          if (t.t !== "PRO") expect(t.size, t.t).toBeGreaterThanOrEqual(w * (t.t.startsWith("Unofficial") ? 0.02 : 0.024)); // the notice is small print
           if (t.t === "PRO") continue;
           expect(t.l, t.t).toBeGreaterThanOrEqual(70);
           expect(t.r, t.t).toBeLessThanOrEqual(w - 66);
