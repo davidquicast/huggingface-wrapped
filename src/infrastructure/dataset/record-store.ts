@@ -4,8 +4,8 @@ import { wallStore, type DatasetAccess } from "./wall-store";
 
 /**
  * Reads of the app's own dataset (writes and the snapshot: wall-store.ts).
- * Only this server reads it, with the server token; clients get data through
- * our API routes.
+ * The dataset is public, but the browser never reads it directly: it gets data
+ * through our API routes.
  *
  * Layout (relative to the dataset root):
  *   users/images/<handle>.png             latest card

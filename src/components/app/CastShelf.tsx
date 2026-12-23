@@ -7,7 +7,7 @@ import { ALL_HUGGIES, type HuggyAsset } from "@/domain/huggy-catalog";
 import { PALETTES } from "@/design/tokens";
 import { onSeen } from "@/lib/perf/on-seen";
 import { calmMotion } from "@/lib/perf/lite";
-import { HuggyImg, cx } from "@/components/ui/primitives";
+import { HuggyImg, cx, silhouette } from "@/components/ui/primitives";
 
 gsap.registerPlugin(useGSAP);
 
@@ -47,11 +47,11 @@ function CastTile({ h, index }: { h: HuggyAsset; index: number }) {
           <div className="flex h-full flex-col justify-between p-4">
             <p className="label text-[10px]">How to unlock</p>
             <p className="text-[clamp(17px,1.5vw,22px)] font-black leading-[1.05] tracking-tight">{h.unlock}</p>
-            <HuggyImg asset={h} className="ml-auto w-[42%]" alt="" />
+            <HuggyImg asset={h} className="ml-auto w-[42%]" style={silhouette(false)} alt="" />
           </div>
         ) : (
           <>
-            <HuggyImg asset={h} className="js-tile-huggy absolute left-1/2 top-[8%] ml-[-39%] w-[78%]" alt="" />
+            <HuggyImg asset={h} className="js-tile-huggy absolute left-1/2 top-[8%] ml-[-39%] w-[78%]" style={silhouette(p.dark)} alt="" />
             <div className="absolute inset-x-0 bottom-0 p-[clamp(10px,1.4vw,16px)]">
               <p className="text-[clamp(15px,1.25vw,19px)] font-bold leading-tight">{h.name}</p>
               <p className="label mt-1 text-[10px] opacity-70">{h.role === "persona" ? "Persona" : "Story cast"}</p>
@@ -63,7 +63,7 @@ function CastTile({ h, index }: { h: HuggyAsset; index: number }) {
   );
 }
 
-/** The full Huggy collection: every character, what unlocks it, flip to read. */
+/** The full Huggy collection, as silhouettes: the drawings are for the story to reveal. Flip a tile to read what unlocks it. */
 export function CastShelf() {
   const ref = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<Filter>("persona");

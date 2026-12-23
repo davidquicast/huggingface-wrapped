@@ -41,7 +41,7 @@ scripts/            Dataset setup, maintenance and deployment
 - **Only public information is read**: public models, datasets, Spaces, likes, papers and profile. The app cannot see private repositories, and never asks for access to them.
 - **Signing in only tells the app who you are.** It asks for the `openid` and `profile` permissions, which cannot read or change your repositories.
 - **What is kept** is your share card and a summary of the public activity behind it, the lines written for you and your Hub Twin, in the app's own dataset. Never your password, email or access tokens.
-- **What others see** on the wall is only the card and the username, and only when they are signed in.
+- **That dataset is public.** The wall in the app shows only the card and the username, but anyone can open the dataset on the Hub and read the summary too. The app says so before you unwrap.
 
 ## Run it
 
@@ -59,7 +59,7 @@ pnpm typecheck && pnpm test && pnpm build
 | `HF_TOKEN` | Saves the share cards in the app's own dataset. It needs access to that dataset and nothing else |
 | `HF_TOKEN2` | Runs the text model on Inference Providers |
 | `HF_INFERENCE_BILL_TO` | Organization billed for inference. Without it the built-in writer is used |
-| `HF_PUBLIC_READ_TOKEN` | Token of an empty account for public reads, to raise the Hub rate limit |
+| `HF_PUBLIC_READ_TOKEN` | Fine-grained token with no permission selected, for public reads: it raises the Hub rate limit |
 | `WRAPPED_DATASET_ID` | The app's own dataset, created with `scripts/setup-dataset.ts` |
 | `SESSION_SECRET` | Session encryption key, 32 characters or more |
 
@@ -70,7 +70,7 @@ SPACE_ID=<owner>/<space> pnpm deploy:space             # dry run
 SPACE_ID=<owner>/<space> pnpm deploy:space --confirm   # upload
 ```
 
-Only committed files are uploaded, and `deploy/space/README.md` becomes the Space card. Set the variables above as Space secrets. `hf_oauth: true` provides the sign-in credentials.
+Only committed files are uploaded, and `deploy/space/README.md` becomes the Space card. Set the variables above as Space secrets, and leave `WRAPPED_PREVIEW` unset. Pushes to `main` deploy on their own when the GitHub repository has the `SPACE_ID` variable and the `HF_DEPLOY_TOKEN` secret. `hf_oauth: true` provides the sign-in credentials.
 
 ## Licence
 
