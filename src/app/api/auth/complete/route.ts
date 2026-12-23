@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { exchangeOAuthCode, getOAuthConfig, resolvePublicOrigin, verifyHfAccessToken, verifyOAuthUserInfo } from "@/infrastructure/auth/oauth";
 import { isLocalDev, openLoginState } from "@/infrastructure/auth/in-frame-login";
-import { attachSessionCookie, createSessionSeal, isRequestHttps } from "@/infrastructure/auth/session";
+import { createSessionSeal } from "@/infrastructure/auth/session";
 import { csrfRejection } from "@/infrastructure/security/same-origin";
 import { checkRateLimit, clientIp } from "@/infrastructure/security/rate-limit";
 
@@ -47,13 +47,10 @@ export async function POST(req: Request) {
       authMethod = "hf_oauth";
     }
     const { session, sealedToken } = createSessionSeal({ username: user.username, displayName: user.displayName, avatarUrl: user.avatarUrl, authMethod });
-    const res = NextResponse.json(
+    return NextResponse.json(
       { session: sealedToken, user: { username: session.username, displayName: session.displayName, avatarUrl: session.avatarUrl, authMethod } },
       { headers: NO_STORE },
     );
-    // Also a cookie, for browsers that allow it (the header is what the app relies on).
-    attachSessionCookie(res, sealedToken, isRequestHttps(req));
-    return res;
   } catch {
     return fail("oauth_exchange_failed", 502);
   }

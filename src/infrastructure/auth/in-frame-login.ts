@@ -16,8 +16,8 @@ import { sealPayload, unsealPayload } from "./session";
  *    nonce the app keeps in its own storage: the callback page hands the nonce
  *    back, and a code + state without the matching nonce (a sign-in started
  *    somewhere else, e.g. a link from someone) is refused;
- *  - the resulting session seal is returned to the page, which stores it (the
- *    app sends it as a header).
+ *  - the resulting session seal is returned to the page and lives only as long
+ *    as the page is open (see src/lib/session-token.ts).
  */
 export interface LoginState {
   verifier: string;
@@ -48,7 +48,7 @@ export function openLoginState(state: string, nonce: string): LoginState | null 
 
 /** Callback page: hands code + state + this browser's nonce to /api/auth/complete, then opens the app. */
 export function callbackPage(): Response {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock" content="true"><meta name="referrer" content="no-referrer"><title>Signing in</title><style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#0B0F19;color:#fff;font:600 18px/1.4 system-ui,sans-serif;text-align:center;padding:24px}</style></head><body><p id="m">Signing you in…</p><script>(function(){var q=new URLSearchParams(location.search);var K="hfw26_login_nonce";var n=null;try{n=sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch(e){}function fail(c){location.replace("/?auth_error="+encodeURIComponent(c))}if(q.get("error"))return fail(q.get("error"));if(!q.get("code")||!q.get("state"))return fail("missing_oauth_parameters");if(!n)return fail("sign_in_not_started_here");history.replaceState(null,"",location.pathname);fetch("/api/auth/complete",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:q.get("code"),state:q.get("state"),nonce:n})}).then(function(r){return r.json().then(function(b){if(!r.ok||!b.session)throw b.error||"oauth_exchange_failed";try{localStorage.setItem("hfw26_session",b.session)}catch(e){}location.replace("/")})}).catch(function(e){fail(typeof e==="string"?e:"oauth_exchange_failed")})})();</script></body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock" content="true"><meta name="referrer" content="no-referrer"><title>Signing in</title><style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#0B0F19;color:#fff;font:600 18px/1.4 system-ui,sans-serif;text-align:center;padding:24px}</style></head><body><p id="m">Signing you in…</p><script>(function(){var q=new URLSearchParams(location.search);var K="hfw26_login_nonce";var n=null;try{n=sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch(e){}function fail(c){location.replace("/?auth_error="+encodeURIComponent(c))}if(q.get("error"))return fail(q.get("error"));if(!q.get("code")||!q.get("state"))return fail("missing_oauth_parameters");if(!n)return fail("sign_in_not_started_here");history.replaceState(null,"",location.pathname);fetch("/api/auth/complete",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:q.get("code"),state:q.get("state"),nonce:n})}).then(function(r){return r.json().then(function(b){if(!r.ok||!b.session)throw b.error||"oauth_exchange_failed";try{sessionStorage.setItem("hfw26_session",b.session)}catch(e){}location.replace("/")})}).catch(function(e){fail(typeof e==="string"?e:"oauth_exchange_failed")})})();</script></body></html>`;
   return new Response(html, {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
   });

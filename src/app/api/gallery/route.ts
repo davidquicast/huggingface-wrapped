@@ -46,7 +46,7 @@ export async function GET(req: Request) {
       total: matches.length,
       nextOffset: offset + page.length < matches.length ? offset + page.length : null,
     },
-    { headers: { "Cache-Control": "private, max-age=30" } },
+    { headers: { "Cache-Control": "private, no-store" } },
   );
 }
 

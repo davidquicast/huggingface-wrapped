@@ -2,11 +2,7 @@ import { csrfRejection } from "@/infrastructure/security/same-origin";
 import { NextResponse } from "next/server";
 import { TokenSignInRequestSchema } from "@/domain/schemas";
 import { verifyHfAccessToken } from "@/infrastructure/auth/oauth";
-import {
-  attachSessionCookie,
-  createSessionSeal,
-  isRequestHttps,
-} from "@/infrastructure/auth/session";
+import { createSessionSeal } from "@/infrastructure/auth/session";
 import { fetchWrappedProfile } from "@/infrastructure/hf-hub/client";
 import { checkRateLimit, clientIp } from "@/infrastructure/security/rate-limit";
 
@@ -66,8 +62,7 @@ export async function POST(req: Request) {
       authMethod: "hf_token",
     });
 
-    const isHttps = isRequestHttps(req);
-    const res = NextResponse.json({
+    return NextResponse.json({
       authenticated: true,
       user: {
         username: session.username,
@@ -75,11 +70,9 @@ export async function POST(req: Request) {
         avatarUrl: session.avatarUrl,
         authMethod: session.authMethod,
       },
-      // Opaque encrypted session seal (contains zero HF tokens) for iframe compatibility
+      // Opaque encrypted session seal (contains zero HF tokens)
       sessionSeal: sealedToken,
     });
-    attachSessionCookie(res, sealedToken, isHttps);
-    return res;
   } catch {
     return NextResponse.json(
       { error: "This token could not be verified." },

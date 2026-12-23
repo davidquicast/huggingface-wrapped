@@ -18,6 +18,6 @@ export async function GET() {
       isPro: profile?.isPro ?? false,
       orgs: profile?.orgs.slice(0, 24) ?? [],
     },
-    { headers: { "Cache-Control": "private, max-age=60" } },
+    { headers: { "Cache-Control": "private, no-store" } },
   );
 }

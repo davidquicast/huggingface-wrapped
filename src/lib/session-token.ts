@@ -1,32 +1,37 @@
 /**
- * Session for the app when it runs inside the Hugging Face page, where cookies
- * of the iframe are often blocked. The sealed session is kept in this origin's
- * storage and sent as a header on every API call (the server accepts either).
+ * The session lives in this page's memory and nowhere else. Every visit starts
+ * signed out, and one click asks Hugging Face who is signed in there right now.
+ * A session kept in the browser would still be the previous person's after
+ * somebody switches accounts, or on a shared computer.
+ *
+ * The sign-in comes back through a page load (see in-frame-login.ts), so its
+ * session waits in this tab's storage for that one load: it is read once and erased.
  */
-const KEY = "hfw26_session";
+const HANDOFF = "hfw26_session";
+let current: string | null = null;
 
-export function getSessionToken(): string | null {
+/** Picks up the sign-in that just finished, if there is one. */
+export function takeSessionToken(): string | null {
   try {
-    return window.localStorage.getItem(KEY);
+    // Older versions kept the session for hours in localStorage.
+    window.localStorage.removeItem(HANDOFF);
+    const fresh = window.sessionStorage.getItem(HANDOFF);
+    window.sessionStorage.removeItem(HANDOFF);
+    if (fresh) current = fresh;
   } catch {
-    return null;
+    // Storage blocked: there is nothing to pick up.
   }
+  return current;
 }
 
-export function setSessionToken(token: string | null): void {
-  try {
-    if (token) window.localStorage.setItem(KEY, token);
-    else window.localStorage.removeItem(KEY);
-  } catch {
-    // Storage unavailable (private mode): the cookie session still works where allowed.
-  }
+export function clearSessionToken(): void {
+  current = null;
 }
 
-/** fetch() for the app's own API, with the stored session attached. */
+/** fetch() for the app's own API, with the session attached. */
 export function apiFetch(input: string, init: RequestInit = {}): Promise<Response> {
-  const token = getSessionToken();
-  if (!token) return fetch(input, { credentials: "same-origin", ...init });
+  if (!current) return fetch(input, { credentials: "same-origin", ...init });
   const headers = new Headers(init.headers);
-  headers.set("x-wrapped-session", token);
+  headers.set("x-wrapped-session", current);
   return fetch(input, { credentials: "same-origin", ...init, headers });
 }
