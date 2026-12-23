@@ -96,7 +96,7 @@ function GiftTag({ user, me, target, compact }: { user: SessionUser | null; me: 
         <div>
           <p className="label flex justify-between text-[10px] text-ink/50">
             <span>To</span>
-            {compact && <span className="flex items-center gap-1.5">From <HfLogo size={14} /> Hugging Face</span>}
+            {compact && <span className="flex items-center gap-1.5">From the community</span>}
           </p>
           {to ? (
             <div className="mt-2 flex items-center gap-3">
@@ -122,9 +122,7 @@ function GiftTag({ user, me, target, compact }: { user: SessionUser | null; me: 
         <div className={cx("flex items-center justify-between gap-3", compact && "hidden")}>
           <div>
             <p className="label text-[10px] text-ink/50">From</p>
-            <p className="mt-1.5 flex items-center gap-2 text-[15px] font-bold">
-              <HfLogo size={20} /> Hugging Face
-            </p>
+            <p className="mt-1.5 text-[15px] font-bold">The community</p>
           </div>
           <p className="serif text-right text-[22px] leading-none text-ink/80">
             2026
@@ -249,8 +247,8 @@ export function GiftHero({
 
         {/* Content */}
         <div className="js-content relative flex w-full flex-col justify-center px-[clamp(20px,4.4vw,80px)] pb-[clamp(110px,15%,150px)] pt-[clamp(24px,4vw,56px)] lg:w-[64%]">
-          <p className="js-rise label flex items-center gap-2 text-[11px] text-ink/60">
-            <HfLogo size={18} /> Hugging Face · Wrapped 2026
+          <p className="js-rise label flex items-center gap-2 text-[11px] text-ink/75">
+            Unofficial community project
           </p>
           <h1 className="js-headline display mt-5 text-[clamp(40px,5vw,86px)]">
             <span className="lg:whitespace-nowrap">Your year on the Hub,</span>{" "}

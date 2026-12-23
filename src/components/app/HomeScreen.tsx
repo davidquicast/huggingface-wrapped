@@ -198,8 +198,8 @@ export function HomeScreen({
 
       <footer className="border-t border-white/[0.06] px-[var(--gutter)] py-8">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 text-sm text-white/50">
-          <span className="flex items-center gap-2">
-            <HfLogo size={18} /> Made with your public Hugging Face activity. Times are in your time zone.
+          <span className="max-w-[60ch]">
+            <b className="text-white/80">Unofficial community project, not affiliated with or endorsed by Hugging Face.</b> Made with your public activity on the Hub. Times are in your time zone.
           </span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
