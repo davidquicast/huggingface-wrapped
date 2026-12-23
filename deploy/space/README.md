@@ -14,7 +14,7 @@ license: apache-2.0
 
 # Hugging Face Wrapped 2026 (unofficial)
 
-> **This is a personal project for the community. It is not affiliated with, sponsored or endorsed by Hugging Face.**
+> ⚠️ **This is a personal project for the community. It is not affiliated with, sponsored or endorsed by Hugging Face.**
 >
 > The Hugging Face name, logo and Huggy belong to Hugging Face.
 
