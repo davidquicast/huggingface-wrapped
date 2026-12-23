@@ -433,7 +433,7 @@ function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }
             repos are never read. Organization Wrapped only uses the organization&apos;s public repos.
           </p>
           <p>
-            <b className="text-white">Who can see it.</b> Only you can open your personal Wrapped. Anyone signed in can open an
+            <b className="text-white">Who can see it.</b> Only you can open your personal Wrapped in the app. Its card and the summary described below are public. Anyone signed in can open an
             organization&apos;s Wrapped, because it only uses public data.
           </p>
           <p>
@@ -443,14 +443,15 @@ function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }
           <p>
             <b className="text-white">The community wall.</b> Every Wrapped you unwrap, yours or an organization&apos;s, adds
             its share card (the image) to the community wall with the Hugging Face username it belongs to. Anyone signed in
-            can see the wall. If you don&apos;t want that, please don&apos;t unwrap.
+            can browse the wall.
           </p>
           <p>
             <b className="text-white">What we keep.</b> The card, and a summary of the public numbers behind it: counts,
             months and hours of activity, top topics, persona and unlocked Huggies, plus the public organizations you belong
             to, the lines the AI wrote for you and who your Hub Twin is, so your Wrapped stays the same when you come back.
-            It lives in the app&apos;s own dataset, which is not public. We never store your password, email or access tokens
-            there.
+            It lives in the app&apos;s own dataset on the Hub, which is <b className="text-white">public</b>: anyone can open it,
+            and it keeps earlier versions. If you don&apos;t want that, please don&apos;t unwrap. We never store your
+            password, email or access tokens there.
           </p>
         </div>
       </div>

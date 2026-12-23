@@ -98,6 +98,11 @@ export function HuggyImg({
   );
 }
 
+/** A Huggy as a plain shape, to keep who it is a surprise: dark on light colours, pale on dark ones. */
+export function silhouette(onDark: boolean): CSSProperties {
+  return onDark ? { filter: "brightness(0) invert(1)", opacity: 0.22 } : { filter: "brightness(0)", opacity: 0.85 };
+}
+
 export function HfLogo({ size = 32 }: { size?: number }) {
   return <img src="/images/huggies/hf-logo.png" alt="" width={size} height={size} draggable={false} />;
 }
