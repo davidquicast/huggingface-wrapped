@@ -322,20 +322,20 @@ export function StoryPlayer({
       suppressClick.current = false;
       return;
     }
-    if (interlude) {
-      setInterlude(false);
-      return;
-    }
-    if ((e.target as HTMLElement).closest("[data-interactive], a, button")) return;
-    if (isFinale) return;
-    const rect = e.currentTarget.getBoundingClientRect();
+    const target = e.target as HTMLElement;
+    const stage = stageRef.current;
+    // React also sends here the clicks of dialogs drawn elsewhere in the page: those are not taps on the story.
+    if (!stage || !e.currentTarget.contains(target) || target.closest("[data-interactive], [role=dialog], a, button")) return;
+    const rect = stage.getBoundingClientRect();
+    // The strips beside the slide count as its edges on phones (larger screens have arrows there).
+    if (!stage.contains(target) && (window.innerWidth >= 640 || e.clientY < rect.top || e.clientY > rect.bottom)) return;
     const x = ((e.clientX - rect.left) / rect.width) * 100;
-    if (x < 28) go(index - 1);
-    else go(index + 1);
+    if (x < 28 && index > 0) go(index - 1);
+    else if (interlude) setInterlude(false);
+    else if (x >= 28 && !isFinale) go(index + 1);
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    suppressClick.current = false;
     if (e.pointerType === "mouse") swipe.current = { x: e.clientX, y: e.clientY, t: performance.now() };
     if ((e.target as HTMLElement).closest("[data-interactive], a, button")) return;
     holdTimer.current = window.setTimeout(() => {
@@ -418,6 +418,10 @@ export function StoryPlayer({
     <StoryContext.Provider value={ctx}>
     <div
       ref={rootRef}
+      onPointerDownCapture={() => {
+        suppressClick.current = false; // a new touch, also beside the slide: the last hold no longer counts
+      }}
+      onClick={onStageClick}
       className={`player relative flex h-full w-full flex-col items-center justify-center-safe gap-5 lg:flex-row lg:gap-12${immersive.on ? " player--immersive overflow-y-auto" : ""}`}
       style={{ "--player-bg": palette.deep, "--slide-bg": palette.bg } as React.CSSProperties}
     >
@@ -438,7 +442,6 @@ export function StoryPlayer({
               ? { width: finaleBox.w, height: finaleBox.h, aspectRatio: "auto", transition: "width .7s cubic-bezier(.2,.8,.2,1), height .7s cubic-bezier(.2,.8,.2,1)", background: palette.bg }
               : { background: palette.bg }
           }
-          onClick={onStageClick}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
           onTouchStart={onTouchStart}
