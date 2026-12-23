@@ -4,7 +4,7 @@
  *
  * The app never creates the repo itself: it only writes files into an existing
  * dataset (the first generation creates users/, organizations/, records/ and
- * history/ on its own). This script creates the empty repo (not public) and uploads
+ * history/ on its own). This script creates the empty public repo and uploads
  * its README (schema doc from src/domain/dataset-card.ts). Nothing else.
  *
  *   pnpm exec tsx scripts/setup-dataset.ts                 # dry run, changes nothing
@@ -19,8 +19,8 @@
  * HF_TOKEN (write access to the owner). Then set the same WRAPPED_DATASET_ID and
  * HF_TOKEN as secrets of the Space.
  *
- * Safety: refuses to touch a dataset that exists and is public; never deletes
- * files; an existing private dataset only gets its README refreshed.
+ * Safety: never deletes files and never changes who can see an existing dataset,
+ * which only gets its README refreshed.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -46,10 +46,9 @@ async function main() {
   const exists = res.ok;
   if (!exists && res.status !== 404 && res.status !== 401) throw new Error(`Could not check ${datasetId}: HTTP ${res.status}`);
   const info = exists ? ((await res.json()) as { private?: boolean }) : null;
-  if (info && info.private === false) throw new Error(`${datasetId} exists and is PUBLIC. Refusing: the app database must be private.`);
 
   console.log(`Dataset  ${datasetId}`);
-  console.log(exists ? "State    exists (private): only the README will be refreshed" : "State    missing: will be created PRIVATE");
+  console.log(info ? `State    exists (${info.private ? "private" : "PUBLIC"}): only the README will be refreshed` : "State    missing: will be created PUBLIC");
   if (squash) console.log("Squash   the whole git history into one commit (not reversible)");
   if (!confirm) {
     console.log("Dry run, nothing changed. Re-run with --confirm.");
@@ -57,8 +56,8 @@ async function main() {
   }
 
   if (!exists) {
-    await createRepo({ repo: { type: "dataset", name: datasetId }, accessToken: token, private: true });
-    console.log("Created (private).");
+    await createRepo({ repo: { type: "dataset", name: datasetId }, accessToken: token, private: false });
+    console.log("Created (public).");
   }
   await uploadFile({
     repo: { type: "dataset", name: datasetId },

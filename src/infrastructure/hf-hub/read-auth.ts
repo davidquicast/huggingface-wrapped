@@ -3,9 +3,9 @@
  * limit (anonymous: 500 requests / 5 min per IP, shared by every visitor of
  * the Space; authenticated: much higher).
  *
- * HF_PUBLIC_READ_TOKEN MUST belong to a dedicated, empty Hugging Face account:
- * no organization memberships and no private repos. A token can see what its
- * account can see, and activity feeds / like lists carry no "private" flag, so
+ * HF_PUBLIC_READ_TOKEN MUST be a fine-grained token with no permission selected,
+ * or belong to an empty account. A broader token can see private repos, and
+ * activity feeds / like lists carry no "private" flag, so
  * a token of anyone with private access could leak private repo names into a
  * Wrapped. Listings are still filtered on `private` as a second guard.
  * Never the dataset write token (HF_TOKEN).

@@ -6,16 +6,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { HUGGIES, PERSONAS } from "@/domain/huggy-catalog";
 import { PALETTES } from "@/design/tokens";
 import type { GalleryItem } from "@/lib/client-api";
-import { HuggyImg, Key, cx } from "@/components/ui/primitives";
+import { HuggyImg, Key, cx, silhouette } from "@/components/ui/primitives";
 
-/** An empty spot on the wall: a plain stand-in card. */
+/** An empty spot on the wall: a stand-in card with a Huggy still to be revealed. */
 function GhostCard({ i }: { i: number }) {
   const keys = ["ultramarine", "bubblegum", "mint", "tangerine", "lilac", "lemon"] as const;
   const p = PALETTES[keys[i % keys.length]!];
   const h = PERSONAS[(i * 5) % PERSONAS.length]!;
   return (
     <div className="relative h-full w-full overflow-hidden rounded-[18px]" style={{ background: p.bg }}>
-      <HuggyImg asset={h} className="absolute left-1/2 top-[18%] w-[70%] -translate-x-1/2" />
+      <HuggyImg asset={h} className="absolute left-1/2 top-[18%] w-[70%] -translate-x-1/2" style={silhouette(p.dark)} />
       <div className="absolute inset-x-[10%] bottom-[12%] space-y-2">
         <div className="h-3 w-2/3 rounded bg-white/70" />
         <div className="h-6 w-full rounded bg-white/90" />
