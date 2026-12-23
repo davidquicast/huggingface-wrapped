@@ -109,6 +109,21 @@ describe("Security, Privacy & Billing Isolation", () => {
     expect(bundle.createdModels.map((m) => m.id)).toEqual(["acme-ai/public-llm"]);
   });
 
+  it("accepts a fine-grained token by the permission it lists, and refuses one without it", async () => {
+    process.env.HF_INFERENCE_BILL_TO = "acme-ai";
+    const ask = async (scoped: unknown[], canPay?: boolean) => {
+      resetBillingVerificationCache();
+      vi.spyOn(globalThis, "fetch").mockImplementation(async () =>
+        new Response(JSON.stringify({ orgs: [{ name: "acme-ai", canPay }], auth: { accessToken: { fineGrained: { scoped } } } }), { status: 200 }));
+      return (await verifyInferenceBilling("hf_limited")).ok;
+    };
+    const may = { entity: { name: "acme-ai" }, permissions: ["inference.serverless.write"] };
+    expect(await ask([may])).toBe(true);
+    expect(await ask([may], false)).toBe(false);
+    expect(await ask([{ ...may, permissions: ["repo.write"] }], true)).toBe(false);
+    expect(await ask([{ ...may, entity: { name: "someone-else" } }])).toBe(false);
+  });
+
   it("refuses paid inference and falls back deterministically when the billing org canPay is false", async () => {
     process.env.HF_TOKEN2 = "hf_test_token_2";
     process.env.HF_INFERENCE_BILL_TO = "acme-ai";
