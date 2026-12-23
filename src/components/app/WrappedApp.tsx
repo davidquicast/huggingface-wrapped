@@ -470,6 +470,10 @@ function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }
         </div>
         <div className="mt-6 space-y-4 text-[16.5px] leading-relaxed text-white/80">
           <p>
+            <b className="text-white">Who makes this.</b> An independent community project. It is not affiliated with or endorsed by
+            Hugging Face. The Hugging Face name, logo and Huggy belong to Hugging Face.
+          </p>
+          <p>
             <b className="text-white">What we read.</b> Signing in only tells us who you are. Your Wrapped is built from public
             information on the Hub: your public models, datasets and Spaces, your public likes, papers and profile. Private
             repos are never read. Organization Wrapped only uses the organization&apos;s public repos.

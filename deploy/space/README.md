@@ -1,18 +1,20 @@
 ---
-title: Hugging Face Wrapped 2026
+title: Hugging Face Wrapped 2026 (unofficial)
 emoji: 🤗
 colorFrom: yellow
 colorTo: gray
 sdk: docker
 app_port: 7860
 pinned: false
-short_description: Your year on the Hugging Face Hub, unwrapped.
+short_description: Unofficial community project. Your year on the Hub.
 hf_oauth: true
 header: mini
 license: apache-2.0
 ---
 
-# Hugging Face Wrapped 2026
+# Hugging Face Wrapped 2026 (unofficial)
+
+**Unofficial community project, not affiliated with or endorsed by Hugging Face.**
 
 Sign in with Hugging Face and unwrap your 2026 on the Hub: what you built, what
 you loved, and the Huggy that matches your year.
