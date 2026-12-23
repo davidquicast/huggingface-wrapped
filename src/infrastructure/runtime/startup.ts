@@ -1,3 +1,4 @@
+import { verifyInferenceBilling } from "@/infrastructure/ai/personalizer";
 import { drainWallStores } from "@/infrastructure/dataset/wall-store";
 import { observeHubQuota } from "@/infrastructure/hf-hub/quota";
 import { singleton } from "./singleton";
@@ -18,6 +19,25 @@ export function configProblems(env: Record<string, string | undefined>): { fatal
   return { fatal, warnings };
 }
 
+/** Asks the Hub if the two tokens can do their job, so a wrong one shows in the logs before a visitor meets it. */
+export async function tokenProblems(env: Record<string, string | undefined>): Promise<string[]> {
+  const out: string[] = [];
+  if (env.HF_TOKEN2?.trim()) {
+    const ai = await verifyInferenceBilling(env.HF_TOKEN2);
+    if (!ai.ok) out.push(`Stories use the built-in copy, no AI: ${ai.reason}.`);
+  }
+  const id = env.WRAPPED_DATASET_ID?.trim();
+  if (id && env.HF_TOKEN?.trim()) {
+    const res = await fetch(`https://huggingface.co/api/datasets/${id}/tree/main`, {
+      headers: { Authorization: `Bearer ${env.HF_TOKEN.trim()}` },
+      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+    }).catch(() => null);
+    if (!res?.ok) out.push(`HF_TOKEN cannot read the dataset (${res ? `HTTP ${res.status}` : "no answer"}): the community wall is off.`);
+  }
+  return out;
+}
+
 /** Hugging Face stops a container with SIGTERM: commit the queued cards first. */
 const SHUTDOWN_MS = 25_000;
 
@@ -36,6 +56,8 @@ export function startServer(): void {
     for (const f of fatal) console.error(`[config] ${f}`);
     process.exit(1);
   }
+
+  void tokenProblems(process.env).then((p) => (p.length ? p.forEach((w) => console.warn(`[config] ${w}`)) : console.log("[config] Tokens checked: AI and dataset ready.")));
 
   // The Dockerfile sets NEXT_MANUAL_SIG_HANDLE, so Next.js leaves these signals to us.
   if (process.env.NEXT_MANUAL_SIG_HANDLE !== "true") return;

@@ -21,8 +21,8 @@ import {
  * PNG and mirrored as one line of a JSONL index (Parquet/`datasets`-friendly:
  * snake_case, no maps, only scalars, arrays and fixed structs).
  *
- * The dataset is the app's own database: public to read, and only the
- * server writes to it. Every value is derived from PUBLIC Hub data
+ * The dataset is the app's own database: only the server reads it, and the app
+ * serves it through its API. Every value is derived from PUBLIC Hub data
  * (no user token, `includePrivateForOwner: false`). Never add e-mails, tokens,
  * time-zone names, private repos or anything typed by the user.
  */

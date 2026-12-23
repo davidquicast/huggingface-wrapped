@@ -17,9 +17,9 @@ license: apache-2.0
 Sign in with Hugging Face and unwrap your 2026 on the Hub: what you built, what
 you loved, and the Huggy that matches your year.
 
-Every Wrapped joins the community wall. Your share card, your username and a
-summary of your public numbers are kept in the app's public dataset (see
-*Terms & privacy* inside the app). It reads public Hub data only.
+Every Wrapped joins the community wall: your share card and username, visible to
+anyone signed in (see *Terms & privacy* inside the app). It reads public Hub data
+only.
 
 Code under Apache 2.0. The Hugging Face brand and the Huggy character belong to
 Hugging Face.

@@ -365,8 +365,8 @@ export function GiftHero({
             </div>
             {error && <p className="mt-3 text-[15px] font-bold text-[#B42318]">{error}</p>}
             <p className="mt-4 max-w-[52ch] text-[13.5px] leading-snug text-ink/60">
-              By unwrapping, you agree that the share card, the Hugging Face username it belongs to and a summary of
-              its public numbers join the community wall and its public dataset.{" "}
+              By unwrapping, you agree that the share card and the Hugging Face username it belongs to join the
+              community wall, where anyone signed in can see them.{" "}
               <button type="button" onClick={onTerms} className="font-bold text-ink underline decoration-ink/30 underline-offset-[3px] hover:decoration-ink">
                 Terms and privacy
               </button>
