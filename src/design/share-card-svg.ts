@@ -191,7 +191,7 @@ function header(p: Palette, m: ShareCardModel, a: CardAssets, y: number, w: numb
   <image href="${esc(a.logoHref)}" x="72" y="${r(y - logo * 0.72)}" width="${logo}" height="${logo}"/>
   ${text(x2, y, hf, fs, "bold", p.fg)}
   ${text(x2 + measure(hf, fs, "bold") + 14, y + 1, "Wrapped", fs * 1.22, "serif", p.accentText)}
-  ${text(x2, y + 36, "Unofficial, not made by Hugging Face", READ, "bold", p.fg)}
+  ${text(x2, y + 32, "Unofficial, not made by Hugging Face", 26, "bold", p.fg)}
   <rect x="${r(w - 72 - pillW)}" y="${r(y - 38)}" width="${r(pillW)}" height="54" rx="27" fill="${p.accent}"/>
   ${text(w - 72 - pillW / 2, y, pill, READ, "bold", p.onAccent, 'text-anchor="middle"')}
 </g>`;
