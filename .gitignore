@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+dist/
+build/
+dist-deploy/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Tests and QA artifacts
+playwright-report/
+test-results/
+coverage/
+.playwright/
+qa-screenshots/
+
+# Local tools and assistants
+.cache/
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db

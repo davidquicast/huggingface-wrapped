@@ -1,0 +1,15 @@
+Hugging Face Wrapped 2026
+
+The source code is licensed under the Apache License 2.0 (see LICENSE).
+These parts are not covered by that licence:
+
+- The Hugging Face name, logo, Hub icons and the Huggy character belong to
+  Hugging Face. The Huggy illustrations in public/images/huggies are fan art
+  based on that character, made for this project. See
+  https://huggingface.co/brand before reusing them.
+- Fonts in public/fonts are under the SIL Open Font License 1.1
+  (texts in public/fonts/licenses): Source Sans 3 (Adobe), IBM Plex Mono (IBM)
+  and Instrument Serif (The Instrument Serif Project Authors).
+- GSAP is used under its own no-charge licence: https://gsap.com/standard-license
+
+The music and sound effects are original and synthesised in the browser.

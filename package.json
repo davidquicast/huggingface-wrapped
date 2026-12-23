@@ -1,0 +1,41 @@
+{
+  "name": "huggingface-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Your year on the Hugging Face Hub, unwrapped.",
+  "scripts": {
+    "dev": "next dev --port 7860",
+    "dev:preview": "WRAPPED_PREVIEW=true next dev --port 7860",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 7860",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "deploy:space": "tsx scripts/deploy-space.ts"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@huggingface/hub": "^2.6.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "gsap": "^3.13.0",
+    "lucide-react": "^0.553.0",
+    "next": "^16.0.7",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "tailwindcss": "^4.1.17",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
