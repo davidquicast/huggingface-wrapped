@@ -22,3 +22,31 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+
+  # Every change that reaches main and passes the checks goes to the Space.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: deploy-space
+    env:
+      HF_DEPLOY_TOKEN: ${{ secrets.HF_DEPLOY_TOKEN }}
+      SPACE_ID: ${{ vars.SPACE_ID }}
+    steps:
+      - name: Nothing to do without a token
+        if: env.HF_DEPLOY_TOKEN == '' || env.SPACE_ID == ''
+        run: echo "::notice::HF_DEPLOY_TOKEN or SPACE_ID is not set, so nothing was deployed."
+      - uses: actions/checkout@v4
+        if: env.HF_DEPLOY_TOKEN != '' && env.SPACE_ID != ''
+      - uses: pnpm/action-setup@v4
+        if: env.HF_DEPLOY_TOKEN != '' && env.SPACE_ID != ''
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        if: env.HF_DEPLOY_TOKEN != '' && env.SPACE_ID != ''
+        with:
+          node-version: 24
+          cache: pnpm
+      - if: env.HF_DEPLOY_TOKEN != '' && env.SPACE_ID != ''
+        run: pnpm install --frozen-lockfile && pnpm deploy:space --confirm
