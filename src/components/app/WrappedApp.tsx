@@ -8,7 +8,7 @@ import type { WrappedReport } from "@/domain/types";
 import { api, startSignIn, type GalleryItem, type MeInfo, type SessionUser } from "@/lib/client-api";
 import { getSoundscape } from "@/lib/audio/soundscape";
 import { HUGGIES } from "@/domain/huggy-catalog";
-import { clearSessionToken, takeSessionToken } from "@/lib/session-token";
+import { clearSessionToken, takeReturning, takeSessionToken } from "@/lib/session-token";
 import { PALETTES } from "@/design/tokens";
 import "@/lib/perf/motion-setup";
 import { Aura } from "@/components/ui/Aura";
@@ -28,6 +28,9 @@ type Request =
   | { mode: "preview"; kind: "user" | "organization"; handle: string };
 
 
+/** Answers to the silent question that only mean "show the button". */
+const NOBODY_THERE = new Set(["login_required", "consent_required", "interaction_required", "account_selection_required"]);
+
 export function WrappedApp({
   initialAuthError,
   previewEnabled = false,
@@ -36,11 +39,18 @@ export function WrappedApp({
   previewEnabled?: boolean;
 }) {
   const [user, setUser] = useState<SessionUser | null>(null);
-  const [authError, setAuthError] = useState<string | null>(initialAuthError);
+  const [authError, setAuthError] = useState<string | null>(initialAuthError && NOBODY_THERE.has(initialAuthError) ? null : initialAuthError);
+  /** Asking Hugging Face who is signed in, on the way to its page and back. */
+  const [resuming, setResuming] = useState(false);
 
-  // A sign-in that just finished (see session-token.ts). Any other visit starts signed out.
+  // A sign-in that just finished, or a browser that signed in before (see session-token.ts).
   useEffect(() => {
-    if (!takeSessionToken()) return;
+    if (!takeSessionToken()) {
+      if (!takeReturning()) return;
+      setResuming(true);
+      startSignIn(true).catch(() => setResuming(false));
+      return;
+    }
     api
       .session()
       .then((s) => (s.authenticated && s.user ? setUser(s.user) : clearSessionToken()))
@@ -192,6 +202,14 @@ export function WrappedApp({
     setView("home");
     setAutoplay(false);
   };
+
+  if (resuming) {
+    return (
+      <main id="main-content" className="grid min-h-dvh place-items-center text-[18px] font-semibold" role="status">
+        Signing you in…
+      </main>
+    );
+  }
 
   return (
     <div className="flex min-h-dvh flex-col">

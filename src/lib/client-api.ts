@@ -147,15 +147,17 @@ export const api = {
 /**
  * Sign-in that stays inside the Space page: this frame goes to Hugging Face's
  * sign-in and comes back (see in-frame-login.ts on the server). No popup.
+ * `silent` shows no screen: it only works for somebody signed in to Hugging Face who already accepted the app.
  */
-export async function startSignIn(): Promise<void> {
-  const res = await fetch("/api/auth/start", { method: "POST", cache: "no-store", credentials: "same-origin" });
+export async function startSignIn(silent = false): Promise<void> {
+  const res = await fetch(`/api/auth/start${silent ? "?silent=1" : ""}`, { method: "POST", cache: "no-store", credentials: "same-origin", signal: AbortSignal.timeout(10_000) });
   const body = await json<{ url: string; nonce: string }>(res);
   try {
     window.sessionStorage.setItem("hfw26_login_nonce", body.nonce);
   } catch {
     throw new ApiError("This browser blocks storage for the app, so sign-in cannot finish here.", 400);
   }
-  window.location.assign(body.url);
+  if (silent) window.location.replace(body.url);
+  else window.location.assign(body.url);
 }
 

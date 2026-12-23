@@ -68,6 +68,8 @@ export function buildAuthorizeUrl(params: {
   scopes: string;
   state: string;
   codeChallenge: string;
+  /** Ask who is signed in without showing any screen: Hugging Face answers at once, with an error if it cannot. */
+  silent?: boolean;
 }): string {
   const url = new URL(HF_AUTHORIZE_URL);
   url.searchParams.set("client_id", params.clientId);
@@ -77,6 +79,7 @@ export function buildAuthorizeUrl(params: {
   url.searchParams.set("state", params.state);
   url.searchParams.set("code_challenge", params.codeChallenge);
   url.searchParams.set("code_challenge_method", "S256");
+  if (params.silent) url.searchParams.set("prompt", "none");
   return url.toString();
 }
 
