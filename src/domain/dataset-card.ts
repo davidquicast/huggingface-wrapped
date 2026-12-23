@@ -3,7 +3,7 @@
  * anyone can read it, only the app's server writes to it.
  */
 export const DATASET_CARD_V2 = `---
-pretty_name: Hugging Face Wrapped 2026: app database
+pretty_name: "Hugging Face Wrapped 2026: app database"
 tags:
   - hf-wrapped
 configs:
