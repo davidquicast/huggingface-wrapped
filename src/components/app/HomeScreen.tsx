@@ -76,7 +76,7 @@ function LiveWriter() {
   );
 }
 
-const DISCUSSIONS_URL = "https://huggingface.co/spaces/hf-wrapped/2026/discussions";
+export const DISCUSSIONS_URL = "https://huggingface.co/spaces/hf-wrapped/2026/discussions";
 const ISSUES_URL = "https://github.com/davidquicast/huggingface-wrapped/issues";
 
 function GitHubMark({ size }: { size: number }) {

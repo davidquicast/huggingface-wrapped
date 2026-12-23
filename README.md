@@ -1,5 +1,6 @@
 # Hugging Face Wrapped 2026 (unofficial)
 
+> [!IMPORTANT]
 > **This is a personal project for the community. It is not affiliated with, sponsored or endorsed by Hugging Face.**
 >
 > The Hugging Face name, logo and Huggy belong to Hugging Face.
@@ -46,6 +47,7 @@ scripts/            Dataset setup, maintenance and deployment
 - **Signing in only tells the app who you are.** It asks for the `openid` and `profile` permissions, which cannot read or change your repositories.
 - **What is kept** is your share card and a summary of the public activity behind it, the lines written for you and your Hub Twin, in the app's own dataset. Never your password, email or access tokens.
 - **What others see** on the wall is only the card and the username, and only when they are signed in. The dataset itself is not public.
+- **To remove a card**, open a [discussion on the Space](https://huggingface.co/spaces/hf-wrapped/2026/discussions) from the account on the card, or from a member of the organization.
 
 ## Run it
 

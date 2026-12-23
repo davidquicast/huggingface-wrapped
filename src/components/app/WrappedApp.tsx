@@ -16,7 +16,7 @@ import { Typewriter } from "@/components/ui/motion";
 import { HuggyImg, Key } from "@/components/ui/primitives";
 import { StoryPlayer } from "@/components/story/StoryPlayer";
 import { GalleryScreen } from "./GalleryScreen";
-import { HomeScreen } from "./HomeScreen";
+import { DISCUSSIONS_URL, HomeScreen } from "./HomeScreen";
 import { TopBar, type AppView } from "./TopBar";
 
 gsap.registerPlugin(useGSAP);
@@ -489,7 +489,12 @@ function PrivacyDialog({ open, onClose }: { open: boolean; onClose: () => void }
           <p>
             <b className="text-white">The community wall.</b> Every Wrapped you unwrap, yours or an organization&apos;s, adds
             its share card (the image) to the community wall with the Hugging Face username it belongs to. Anyone signed in
-            can see the wall. If you don&apos;t want that, please don&apos;t unwrap.
+            can see the wall. If you don&apos;t want that, please don&apos;t unwrap. Changed your mind? Ask for its removal in the{" "}
+            <a href={DISCUSSIONS_URL} target="_blank" rel="noreferrer" className="font-semibold text-white underline underline-offset-4">
+              Space discussions
+            </a>
+            , from the account on the card (or from a member of the organization), and the card and its saved summary will be
+            deleted. Unwrapping again adds a new one.
           </p>
           <p>
             <b className="text-white">What we keep.</b> The card, and a summary of the public numbers behind it: counts,
